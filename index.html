@@ -1,159 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#173a5e">
-  <title>QC Document Center | ACES Report</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --navy: #173a5e;
-      --blue: #245b88;
-      --ink: #1d2935;
-      --muted: #647384;
-      --line: #dce3ea;
-      --page: #f2f5f8;
-      --white: #ffffff;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ACES QC Document Center</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f8;
+    color: #263445;
+}
+
+header {
+    background: #173957;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 9px 0 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+.document-info {
+    background: white;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.document-info h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.viewer {
+    background: white;
+    height: 80vh;
+    min-height: 500px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.actions {
+    text-align: center;
+    padding: 20px;
+}
+
+.button {
+    display: inline-block;
+    background: #173957;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin: 5px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 21px;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    header {
-      color: var(--white);
-      background: linear-gradient(120deg, #173a5e, #245b88);
-      padding: 27px 18px 24px;
-      text-align: center;
-    }
-    .header-inner, main, footer { width: min(1120px, calc(100% - 30px)); margin: 0 auto; }
-    .eyebrow { margin: 0 0 8px; font-size: 11px; letter-spacing: 2px; opacity: .82; }
-    h1 { margin: 0; font-size: clamp(23px, 4vw, 32px); letter-spacing: .5px; }
-    .subtitle { margin: 9px 0 0; font-size: 13px; opacity: .88; }
-    main { padding: 25px 0 30px; }
-    .document-card {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--white);
-      box-shadow: 0 8px 24px rgba(24, 47, 70, .07);
-    }
-    .document-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--line);
-    }
-    .document-title { margin: 0; font-size: 18px; }
-    .document-type { color: var(--muted); font-size: 12px; margin-top: 5px; }
-    .status {
-      white-space: nowrap;
-      border-radius: 99px;
-      padding: 6px 10px;
-      background: #e9f5ee;
-      color: #21643d;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .viewer-wrap { padding: 12px; background: #e8edf2; }
+
     .viewer {
-      display: block;
-      width: 100%;
-      height: min(76vh, 900px);
-      min-height: 520px;
-      border: 1px solid #cbd5df;
-      border-radius: 6px;
-      background: #fff;
+        height: 75vh;
+        min-height: 400px;
     }
-    .actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 16px;
-    }
-    .button {
-      display: inline-block;
-      border-radius: 7px;
-      padding: 11px 17px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .primary { background: var(--blue); color: white; }
-    .secondary { border: 1px solid var(--line); color: var(--navy); background: white; }
-    .help {
-      margin: 14px 2px 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.6;
-      text-align: center;
-    }
-    footer { padding: 0 0 24px; text-align: center; color: #7a8793; font-size: 11px; }
-    @media (max-width: 600px) {
-      header { padding: 23px 14px; }
-      .document-heading { align-items: flex-start; flex-direction: column; }
-      .viewer-wrap { padding: 6px; }
-      .viewer { height: 72vh; min-height: 430px; }
-      .button { width: 100%; text-align: center; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="header-inner">
-      <p class="eyebrow">PROJECT DOCUMENT CENTER</p>
-      <h1>QUALITY CONTROL DEPARTMENT</h1>
-      <p class="subtitle">Online Document Viewing</p>
+
+<header>
+    <h1>ACES QC DOCUMENT CENTER</h1>
+    <p>MATERIALS DEPARTMENT</p>
+    <p>ARAB COMPANY FOR LABORATORIES AND SOIL</p>
+</header>
+
+<main>
+
+    <div class="document-info">
+        <h2>Quality Control Test Report</h2>
+        <p>Online PDF Document Preview</p>
     </div>
-  </header>
 
-  <main>
-    <section class="document-card" aria-label="PDF document">
-      <div class="document-heading">
-        <div>
-          <h2 class="document-title">ACES QC Document</h2>
-          <div class="document-type">PDF Report · Online Preview</div>
-        </div>
-        <span class="status">AVAILABLE ONLINE</span>
-      </div>
-
-      <div class="viewer-wrap">
+    <div class="viewer">
         <iframe
-          id="pdfViewer"
-          class="viewer"
-          title="ACES PDF report preview"
-          referrerpolicy="no-referrer"
-          loading="eager">
+            src="./report%201.pdf#view=FitH"
+            title="QC PDF Report">
         </iframe>
-      </div>
+    </div>
 
-      <div class="actions">
-        <a id="openPdf" class="button primary" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
-        <a id="downloadPdf" class="button secondary" target="_blank" rel="noopener noreferrer">Open / Download PDF</a>
-      </div>
-    </section>
+    <div class="actions">
+        <a class="button"
+           href="./report%201.pdf"
+           target="_blank">
+           Open PDF
+        </a>
 
-    <p class="help">
-      If the PDF preview does not appear, use one of the buttons above to open the report directly.
-      Display availability depends on the ACES server's PDF and browser settings.
-    </p>
-  </main>
+        <a class="button"
+           href="./report%201.pdf"
+           download>
+           Download PDF
+        </a>
+    </div>
 
-  <footer>QUALITY CONTROL DOCUMENT CENTER</footer>
+</main>
 
-  <script>
-    // Public ACES document link. Anyone who can access this page can inspect this link.
-    const pdfUrl = 'report%201.pdf';
-    document.getElementById('pdfViewer').src = pdfUrl;
-    document.getElementById('openPdf').href = pdfUrl;
-    document.getElementById('downloadPdf').href = pdfUrl;
-  </script>
+<footer>
+    ACES - Quality Control Department
+</footer>
+
 </body>
 </html>
